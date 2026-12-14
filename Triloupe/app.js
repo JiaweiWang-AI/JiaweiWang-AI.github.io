@@ -1,117 +1,81 @@
-const lightbox=document.querySelector('#lightbox');document.querySelectorAll('[data-image]').forEach(button=>button.addEventListener('click',()=>{document.querySelector('#expanded-image').src=button.dataset.image;lightbox.showModal()}));document.querySelector('#close-image').addEventListener('click',()=>lightbox.close());lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close()});
+// Keep direct links to individual results and tables usable.
+const bar = document.querySelector('.links');
+const tabs = [...bar.querySelectorAll('a')];
+const panels = tabs.map(a => document.getElementById(a.hash.slice(1)));
+bar.setAttribute('role', 'tablist');
 
-const panelActions = new Map();
-function configureTabs(sectionId, panelIds) {
-  const panels = panelIds.map(id => document.getElementById(id));
-  const list = document.createElement('div');
-  list.className = 'section-tabs';
-  list.setAttribute('role', 'tablist');
-  const heading = document.querySelector('#' + sectionId + ' > h2');
-  list.setAttribute('aria-label', heading.textContent);
-  heading.after(list);
-  const buttons = panels.map(panel => {
-    const button = document.createElement('button');
-    button.id = 'tab-' + panel.id;
-    button.type = 'button';
-    button.textContent = panel.querySelector('h3').textContent;
-    button.setAttribute('role', 'tab');
-    button.setAttribute('aria-controls', panel.id);
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', button.id);
-    panel.tabIndex = 0;
-    list.append(button);
-    return button;
+function select(i) {
+  tabs.forEach((a, j) => {
+    a.setAttribute('aria-selected', String(i === j));
+    a.tabIndex = i === j ? 0 : -1;
+    panels[j].hidden = i !== j;
   });
-  function activate(index) {
-    panels.forEach((panel, i) => {
-      panel.hidden = i !== index;
-      buttons[i].tabIndex = i === index ? 0 : -1;
-      buttons[i].setAttribute('aria-selected', String(i === index));
-    });
-  }
-  buttons.forEach((button, i) => {
-    panelActions.set(panels[i], () => activate(i));
-    button.addEventListener('click', () => {
-      const hash = '#' + panels[i].id;
-      history.replaceState(null, '', hash);
-      navigate(hash, true);
-    });
-    button.addEventListener('keydown', event => {
-      const n = buttons.length;
-      const next = {ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[event.key];
-      if(next === undefined) return;
-      event.preventDefault();
-      buttons[next].focus({preventScroll: true});
-      buttons[next].click();
-    });
+}
+tabs.forEach((a, i) => {
+  const panel = panels[i];
+  a.id = 'tab-' + panel.id;
+  a.setAttribute('role', 'tab');
+  a.setAttribute('aria-controls', panel.id);
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', a.id);
+  panel.tabIndex = 0;
+  a.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    select(i);
+    history.replaceState(null, '', a.hash);
+    if (bar.getBoundingClientRect().top > innerHeight * .35) bar.scrollIntoView();
+    readPosition();
   });
-  activate(0);
-}
-configureTabs('methodology', ['problem-formulation','benchmark','progressive-reasoning','self-improvement']);
-configureTabs('experiments', ['results','generalization-section','robustness-section','ablation','case']);
-function revealHash(hash) {
-  const target = document.getElementById(hash.slice(1));
-  const panel = target?.closest('[role=tabpanel]');
-  if (panel) panelActions.get(panel)();
-  return target;
-}
-const tocLinks = [...document.querySelectorAll('.sidebar a[href^="#"]')];
-const tocSections = tocLinks.map(link => document.querySelector(link.hash));
-let destination = null;
-function updateNav() {
-  const current = tocSections.filter(el =>
-    el.getClientRects().length && el.getBoundingClientRect().top <= 90
-  ).pop();
-  const visiblePanel = current?.querySelector('[role="tabpanel"]:not([hidden])');
-  const section = destination || visiblePanel || current;
-  for (const link of tocLinks) {
-    const active = section && link.hash === '#' + section.id;
-    link.classList.toggle('active', Boolean(active));
-    if (active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+  a.addEventListener('keydown', event => {
+    const n = tabs.length;
+    const next = {ArrowRight:(i+1)%n, ArrowLeft:(i+n-1)%n, Home:0, End:n-1}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next].focus();
+    tabs[next].click();
+  });
+});
+function showTarget(initial) {
+  const target = document.getElementById(location.hash.slice(1));
+  const i = panels.findIndex(p => p.contains(target));
+  if (i >= 0) {
+    select(i);
+    requestAnimationFrame(() => {
+      (target === panels[i] ? bar : target).scrollIntoView();
+    });
+  } else if (initial || target?.id === 'experiments') {
+    select(0);
   }
 }
-function selectDestination(target) {
-  destination = tocSections.findLast(el => el.contains(target)) || null;
-  updateNav();
+window.addEventListener('hashchange', () => showTarget(false));
+showTarget(true);
+
+const nav = [...document.querySelectorAll('nav a')];
+function readPosition() {
+  const edge = document.querySelector('header').offsetHeight + 75;
+  const current = location.hash && panels.some(p => '#'+p.id === location.hash) && bar.getBoundingClientRect().top < innerHeight * .52 && document.querySelector('#experiments').getBoundingClientRect().top < innerHeight / 2 ? nav[nav.length-1] : nav.filter(a => document.getElementById(a.hash.slice(1)).getBoundingClientRect().top <= edge).pop();
+  for (const a of nav) {
+    if (a === current) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  }
 }
-function navigate(hash, animate) {
-  const target = revealHash(hash);
-  if (!target) return;
-  selectDestination(target);
-  const section = target.matches('[role=tabpanel], #methodology, #experiments')
-    ? target.closest('#methodology, #experiments') : null;
-  const anchor = section ? section.querySelector(':scope > h2') : target;
-  const smooth = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  anchor.scrollIntoView({behavior: smooth ? 'smooth' : 'instant', block: 'start'});
-}
-document.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-  navigate(link.hash, true);
+window.addEventListener('scroll', readPosition, {passive:true});
+window.addEventListener('resize', readPosition);
+readPosition();
+
+const modal = document.querySelector('dialog');
+const image = modal.querySelector('img');
+document.querySelectorAll('.zoom').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!modal.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    image.classList.remove('full');
+    image.src = link.href;
+    image.alt = link.querySelector('img').alt;
+    modal.showModal();
+    image.parentElement.scrollTo(0, 0);
+  });
 });
-window.addEventListener('hashchange', () => {
-  if (location.hash) navigate(location.hash, false);
-  else { destination = null; requestAnimationFrame(updateNav); }
-});
-// Release the click target after smooth scrolling so all later scrolling
-// (including dragging the scrollbar) follows the visible tab.
-window.addEventListener('scrollend', () => { destination = null; });
-function resumeReadingPosition() { destination = null; }
-for (const type of ['wheel','touchmove','pointerdown']) {
-  window.addEventListener(type, resumeReadingPosition, {passive:true});
-}
-window.addEventListener('keydown', event => {
-  if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) resumeReadingPosition();
-});
-let pending = false;
-window.addEventListener('scroll', () => {
-  if (pending) return;
-  pending = true;
-  requestAnimationFrame(() => { pending = false; updateNav(); });
-}, {passive:true});
-window.addEventListener('resize', updateNav);
-if (location.hash) navigate(location.hash, false);
-else updateNav();
+image.addEventListener('click', () => image.classList.toggle('full'));
+modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
