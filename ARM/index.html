@@ -580,10 +580,10 @@
               <span class="kpi-tag" data-i18n="kpi.2.tag">Streaming · 272</span>
             </div>
             <strong class="green count-up" data-target="49.1" data-prefix="−" data-suffix="%">−49.1%</strong>
-            <span class="kpi-title" data-i18n="kpi.2.title">Less time than ARM-Sync</span>
+            <span class="kpi-title" data-i18n="kpi.2.title">Time vs. estimated serial run</span>
             <div class="kpi-bars" aria-label="Streaming runtime comparison">
               <div class="kbar-row is-ours"><span>ARM</span><div class="kbar-track"><div class="kbar-fill green" style="width:51%"></div></div><span>19.4k s</span></div>
-              <div class="kbar-row"><span>Sync</span><div class="kbar-track"><div class="kbar-fill muted" style="width:100%"></div></div><span>38.1k s</span></div>
+              <div class="kbar-row"><span>Est. sync</span><div class="kbar-track"><div class="kbar-fill muted" style="width:100%"></div></div><span>38.1k s</span></div>
             </div>
           </li>
           <li class="kpi-card">
@@ -671,10 +671,11 @@
             </div>
           </div>
           <div class="highlight-pills">
-            <span class="hpill green"><i data-lucide="zap" class="ic sm"></i> −49.1% Total Execution Time vs. ARM-Sync</span>
+            <span class="hpill green"><i data-lucide="zap" class="ic sm"></i> −49.1% vs. estimated serial time</span>
             <span class="hpill blue"><i data-lucide="trending-up" class="ic sm"></i> +8.0% Single-hop / +47.1% Open-domain vs. Mem0</span>
             <span class="hpill amber"><i data-lucide="clock" class="ic sm"></i> −12.5% Foreground Latency vs. A-MEM</span>
           </div>
+          <p class="timing-note" data-i18n="timing.note">We estimate serial time by adding the overlap between foreground processing (including judging) and background updates to the elapsed time. The 49.1% reduction compares totals across ten conversations.</p>
           <div class="svg-stage" id="rq5-chart"></div>
           <details class="data-fold">
             <summary><span>Full Table · Table 5 (Online Streaming)</span><span class="plus" aria-hidden="true">+</span></summary>
@@ -860,7 +861,7 @@
         <div class="sec-head rv">
           <span class="sec-no" data-i18n="case.eyebrow">04 · Case Study · RQ6</span>
           <h2 id="case-title" data-i18n="case.title">One preference update. Full provenance trace.</h2>
-          <p class="sec-lead" data-i18n="case.sub">An example shows how ARM keeps the original 9 AM request when a meeting moves to 3 PM.</p>
+          <p class="sec-lead" data-i18n="case.sub">In this example, ARM traces a meeting change from 9 AM to 3 PM and uses the updated time.</p>
         </div>
 
         <div class="case-stage rv">

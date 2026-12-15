@@ -368,16 +368,17 @@
       svg += `</svg>`;
       host.innerHTML = svg;
     } else {
-      const W = 920, H = 290, m = { t: 18, r: 170, b: 22, l: 135 };
+      const W = 920, H = 290, m = { t: 18, r: 194, b: 22, l: 139 };
       const iw = W - m.l - m.r, ih = H - m.t - m.b, maxS = 43000, rowH = ih / items.length;
       let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Online streaming total execution time.">`;
       items.forEach((it, idx) => {
         const y = m.t + idx * rowH + 5, bh = Math.min(27, rowH - 10), tw = (it.total / maxS) * iw;
+        const timeLabel = it.isSync ? "Serial (est.)" : it.name;
         const fill = it.isOurs ? cvar("--green") : (it.isSync ? cvar("--amber") : cvar("--line-2"));
         const delay = idx * 45;
-        svg += `<text x="${m.l - 14}" y="${y + bh / 2 + 5}" text-anchor="end" fill="${it.isOurs ? "var(--green)" : "var(--ink)"}" font-size="14" font-weight="${it.isOurs ? 750 : 550}">${it.name}</text>`;
-        svg += `<rect class="tip-target bar-grow-x" style="--d:${delay}ms" x="${m.l}" y="${y}" width="${tw.toFixed(1)}" height="${bh}" rx="7" fill="${fill}" data-tip="<strong>${it.name}</strong><br>Total: <b>${fmtNum(it.total)} s</b> · Late: ${it.late} s/QA"/>`;
-        svg += `<text class="label-fade chart-val" style="--d:${delay + 210}ms" x="${m.l + tw + 10}" y="${y + bh / 2 + 5}" fill="${it.isOurs ? "var(--green)" : "var(--ink-2)"}" font-size="13" font-family="var(--mono)" font-weight="${it.isOurs ? 800 : 550}">${fmtNum(it.total)} s${it.isOurs ? " (−49.1% vs. Sync)" : ""}</text>`;
+        svg += `<text x="${m.l - 14}" y="${y + bh / 2 + 5}" text-anchor="end" fill="${it.isOurs ? "var(--green)" : "var(--ink)"}" font-size="14" font-weight="${it.isOurs ? 750 : 550}">${timeLabel}</text>`;
+        svg += `<rect class="tip-target bar-grow-x" style="--d:${delay}ms" x="${m.l}" y="${y}" width="${tw.toFixed(1)}" height="${bh}" rx="7" fill="${fill}" data-tip="<strong>${timeLabel}</strong><br>Total: <b>${fmtNum(it.total)} s</b>"/>`;
+        svg += `<text class="label-fade chart-val" style="--d:${delay + 210}ms" x="${m.l + tw + 10}" y="${y + bh / 2 + 5}" fill="${it.isOurs ? "var(--green)" : "var(--ink-2)"}" font-size="13" font-family="var(--mono)" font-weight="${it.isOurs ? 800 : 550}">${fmtNum(it.total)} s${it.isOurs ? " (−49.1% vs. est.)" : ""}</text>`;
       });
       svg += `</svg>`;
       host.innerHTML = svg;
@@ -394,7 +395,7 @@
         <td class="num">${it.open.toFixed(1)}</td>
         <td class="num">${it.late.toFixed(1)}</td>
         <td class="num">${it.mem == null ? "—" : fmtNum(it.mem)}</td>
-        <td class="num">${fmtNum(it.total)}</td>
+        <td class="num">${fmtNum(it.total)}${it.isSync ? " (est.)" : ""}</td>
       </tr>
     `).join("");
   }

@@ -1577,3 +1577,5 @@ h1, h2, h3, h4, p, ul, ol, pre, dl, dd { margin: 0; }
 @media (max-width: 900px) {
   .setup-flow-bar { grid-template-columns: 1fr; }
 }
+
+.timing-note { margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
