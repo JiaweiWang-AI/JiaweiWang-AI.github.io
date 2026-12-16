@@ -11,10 +11,10 @@ window.ARM_I18N = {
     "nav.setup": "Install",
     "nav.cite": "Cite",
     "nav.github": "GitHub",
-    "hero.eyebrow": "Asynchronous Reasoner–Memorizer Framework",
+    "hero.eyebrow": "Asynchronous Reasoner-Memorizer Framework",
     "hero.title": "Memory in the Background",
     "hero.subtitle":
-      "Asynchronous Reasoner–Memorizer Framework for Long-Horizon Agents",
+      "Asynchronous Reasoner-Memorizer Framework for Long-Horizon Agents",
     "hero.paperBtn": "Paper",
     "hero.github": "Research code",
     "paper.status": "Coming soon",
