@@ -190,8 +190,8 @@ window.ARM_DATA = {
       "GPT-4o-mini": {
         label: "GPT-4o-mini (Appendix)",
         highlights: [
-          { icon: "trending-up", label: "+50.0% Avg F1 vs. Full-Context" },
-          { icon: "minimize-2", label: "−58.4% Input Tokens vs. Raw-Trajectory" },
+          { icon: "trending-up", label: "Mean F1 across four categories · ARM 35.2 / Full-Context 23.5 / Raw-Trajectory 20.0" },
+          { icon: "minimize-2", label: "58.4% fewer uncached input tokens than Raw-Trajectory" },
           { icon: "info", label: "#2 Multi-hop & Open-domain (Weak Backbone)" }
         ],
         methods: [
@@ -256,7 +256,7 @@ window.ARM_DATA = {
     { name: "w/o Episodic Memory", f1: [41.1, 34.7, 38.2, 30.5], b1: [39.2, 30.1, 34.0, 22.9], tokens: [6918, 2684, 5627], note: "No episodic layer" },
     { name: "w/o Semantic Memory", f1: [37.9, 26.9, 21.6, 22.4], b1: [30.3, 22.4, 17.9, 15.7], tokens: [7162, 2825, 5843], note: "−59% relative F1 on Temporal" },
     { name: "w/o Provenance Verification", f1: [51.2, 42.8, 48.4, 34.5], b1: [46.0, 39.5, 43.8, 29.3], tokens: [7746, 4287, 6321], note: "No Harness provenance verification" },
-    { name: "w/o Provenance Tracking", f1: [32.0, 16.7, 24.5, 20.3], b1: [25.0, 13.1, 20.6, 13.8], tokens: [7284, 3988, 5964], note: "Largest drop on 3/4 categories" },
+    { name: "w/o Provenance Tracking", f1: [32.0, 16.7, 24.5, 20.3], b1: [25.0, 13.1, 20.6, 13.8], tokens: [7284, 3988, 5964], note: "Removing tracking also disables verification. Largest F1 drop in three of four categories." },
     { name: "w/o Delta Synchronization", f1: [49.5, 41.5, 42.7, 32.5], b1: [43.6, 37.2, 38.6, 25.4], tokens: [14520, 5206, 9124], note: ">2× input tokens (14,520)" }
   ],
 
@@ -270,10 +270,10 @@ window.ARM_DATA = {
   longMemEvalM: {
     metrics: ["SS-P", "SS-A", "SS-U", "MS", "KU", "TR", "Overall"],
     methods: [
-      { name: "Full-Context", values: [6.5, 11.7, 5.1, 8.6, 3.5, 4.9, 5.3] },
+      { name: "Full-Context", values: [6.7, 12.5, 5.7, 8.3, 3.8, 5.3, 6.8] },
       { name: "Mem0", values: [57.0, 66.0, 50.0, 32.0, 47.0, 29.0, 41.0] },
       { name: "Naive RAG", values: [73.0, 80.0, 53.0, 41.0, 50.0, 35.0, 49.0] },
-      { name: "ARM", values: [74.6, 72.8, 78.9, 46.9, 51.7, 44.7, 56.2], isOurs: true }
+      { name: "ARM", values: [73.3, 73.2, 78.6, 47.4, 51.3, 45.1, 56.2], isOurs: true }
     ]
   },
 

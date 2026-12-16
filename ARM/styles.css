@@ -462,6 +462,9 @@ h1, h2, h3, h4, p, ul, ol, pre, dl, dd { margin: 0; }
 .acad-table tbody tr:last-child td, .acad-table tbody tr:last-child th { border-bottom: 0; }
 .acad-table tbody tr:hover td, .acad-table tbody tr:hover th { background: var(--bg1); }
 .acad-table tr.row-ours td, .acad-table tr.row-ours th { background: var(--green-soft); color: var(--green); font-weight: 700; }
+/* In these score tables, weight denotes a leading score and the tint identifies ARM. */
+:is(#rq1-tbody, #rq2-tbody, #longmem-tbody) tr.row-ours td.num { font-weight: 400; }
+:is(#rq1-tbody, #rq2-tbody, #longmem-tbody) td.num strong { font-weight: 750; }
 .check-yes { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-weight: 800; font-size: 14px; }
 .check-no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bg2); color: var(--ink-3); font-size: 13px; }
 .badge-cat { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--bg2); color: var(--ink-3); }

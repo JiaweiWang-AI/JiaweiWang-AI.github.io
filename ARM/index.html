@@ -589,10 +589,10 @@
           <li class="kpi-card">
             <div class="kpi-top">
               <span class="kpi-ic amber"><i data-lucide="clock" class="ic lg"></i></span>
-              <span class="kpi-tag" data-i18n="kpi.3.tag">LoCoMo · Qwen3.5</span>
+              <span class="kpi-tag" data-i18n="kpi.3.tag">LoCoMo · Qwen3.5-Plus</span>
             </div>
             <strong class="amber count-up" data-target="0.86" data-decimals="2" data-suffix=" s">0.86 s</strong>
-            <span class="kpi-title" data-i18n="kpi.3.title">Avg. update time / turn</span>
+            <span class="kpi-title" data-i18n="kpi.3.title">Mean memory construction time per turn</span>
             <div class="kpi-bars" aria-label="Memory update speed comparison">
               <div class="kbar-row is-ours"><span>ARM</span><div class="kbar-track"><div class="kbar-fill amber" style="width:44%"></div></div><span>0.86 s</span></div>
               <div class="kbar-row"><span>Mem0</span><div class="kbar-track"><div class="kbar-fill muted" style="width:55%"></div></div><span>1.08 s</span></div>
@@ -736,7 +736,7 @@
             </div>
             <div class="svg-stage" id="rq2-chart"></div>
             <details class="data-fold">
-              <summary><span>Full Table · Table 4 (Ablation Study)</span><span class="plus" aria-hidden="true">+</span></summary>
+              <summary><span>Full Table · Table 4 (Ablation Study, F1 / B1)</span><span class="plus" aria-hidden="true">+</span></summary>
               <div class="table-scroll">
                 <table class="acad-table">
                   <thead>
@@ -813,7 +813,7 @@
             <div class="panel-toolbar">
               <div class="highlight-pills" style="margin:0;">
                 <span class="hpill blue"><i data-lucide="trending-up" class="ic sm"></i> LongMemEval-M · Overall accuracy</span>
-                <span class="hpill green"><i data-lucide="zap" class="ic sm"></i> +14.7% vs. Naive RAG · +37.1% vs. Mem0</span>
+                <span class="hpill green"><i data-lucide="zap" class="ic sm"></i> ARM 56.2% · Full-Context 6.8%</span>
                 <span class="hpill amber"><i data-lucide="database" class="ic sm"></i> ~1.5M Tokens · 12× Context Window</span>
               </div>
             </div>

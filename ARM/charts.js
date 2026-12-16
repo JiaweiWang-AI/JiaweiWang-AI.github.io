@@ -592,10 +592,16 @@
     bindTips(host);
     animateStage(host, forceReplay);
 
+    const bestScore = (key, i) => Math.max(...D.ablation.map(item => item[key][i]));
+    function ablationScore(item, key, i) {
+      const value = item[key][i];
+      const label = value.toFixed(1);
+      return value === bestScore(key, i) ? `<strong>${label}</strong>` : label;
+    }
     tbody.innerHTML = D.ablation.map((item, idx) => `
       <tr class="row-anim ${item.isOurs ? "row-ours" : ""}" style="--rd:${idx * 24}ms">
         <th scope="row">${item.name}</th>
-        ${[0, 1, 2, 3].map(i => `<td class="num">${item.f1[i].toFixed(1)} / ${item.b1[i].toFixed(1)}</td>`).join("")}
+        ${[0, 1, 2, 3].map(i => `<td class="num">${ablationScore(item, "f1", i)} / ${ablationScore(item, "b1", i)}</td>`).join("")}
         <td class="num">${item.tokens.join(" / ")}</td>
       </tr>
     `).join("");
@@ -672,6 +678,9 @@
     const metrics = D.longMemEvalM.metrics, methods = D.longMemEvalM.methods;
     const W = 900, H = 315, m = { t: 30, r: 22, b: 64, l: 50 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b, yOf = v => m.t + ((96 - v) / 96) * ih;
+    const scoreText = (method, value) => value.toFixed(
+      method.name === "Naive RAG" || method.name === "Mem0" ? 0 : 1
+    );
     const groupW = iw / metrics.length, colors = ["#e05a1b", "#7f94b0", "#0b8f84", cvar("--blue")];
 
     let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="LongMemEval-M accuracy chart.">`;
@@ -688,9 +697,9 @@
       methods.forEach((meth, mi) => {
         const val = meth.values[ci], x = gx + pad + mi * bw, y = yOf(val);
         const dly = ci * 55 + mi * 20;
-        svg += `<rect class="tip-target bar-grow-y" style="--d:${dly}ms" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(10, bw - 3).toFixed(1)}" height="${(yOf(0) - y).toFixed(1)}" rx="4" fill="${colors[mi]}" opacity="${meth.isOurs ? 1 : 0.82}" data-tip="<strong>${meth.name} · ${met}</strong><br><b>${val.toFixed(1)}%</b>"/>`;
+        svg += `<rect class="tip-target bar-grow-y" style="--d:${dly}ms" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(10, bw - 3).toFixed(1)}" height="${(yOf(0) - y).toFixed(1)}" rx="4" fill="${colors[mi]}" opacity="${meth.isOurs ? 1 : 0.82}" data-tip="<strong>${meth.name} · ${met}</strong><br><b>${scoreText(meth, val)}%</b>"/>`;
         if (meth.isOurs) {
-          lmLabels += `<text class="label-fade chart-val" style="--d:${dly + 220}ms" x="${(x + (bw - 3) / 2).toFixed(1)}" y="${Math.max(m.t - 6, y - 8).toFixed(1)}" text-anchor="middle" fill="var(--blue)" font-size="12.5" font-family="var(--mono)" font-weight="800">${val.toFixed(1)}</text>`;
+          lmLabels += `<text class="label-fade chart-val" style="--d:${dly + 220}ms" x="${(x + (bw - 3) / 2).toFixed(1)}" y="${Math.max(m.t - 6, y - 8).toFixed(1)}" text-anchor="middle" fill="var(--blue)" font-size="12.5" font-family="var(--mono)" font-weight="800">${scoreText(meth, val)}</text>`;
         }
       });
     });
@@ -708,11 +717,14 @@
     animateStage(lmHost, forceReplay);
 
     if (lmTbody) {
-      const bestByCol = metrics.map((_, ci) => Math.max(...methods.map(mt => mt.values[ci])));
+      // The reported SS-P scores do not establish a unique winner at the available precision.
+      const bestByCol = metrics.map((metric, ci) =>
+        metric === "SS-P" ? null : Math.max(...methods.map(mt => mt.values[ci]))
+      );
       lmTbody.innerHTML = methods.map((mt, idx) => `
         <tr class="row-anim ${mt.isOurs ? "row-ours" : ""}" style="--rd:${idx * 26}ms">
           <th scope="row">${mt.name}</th>
-          ${mt.values.map((v, ci) => `<td class="num">${v === bestByCol[ci] ? `<strong>${v.toFixed(1)}</strong>` : v.toFixed(1)}</td>`).join("")}
+          ${mt.values.map((v, ci) => `<td class="num">${v === bestByCol[ci] ? `<strong>${scoreText(mt, v)}</strong>` : scoreText(mt, v)}</td>`).join("")}
         </tr>
       `).join("");
     }
