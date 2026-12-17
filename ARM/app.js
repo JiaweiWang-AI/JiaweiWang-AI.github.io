@@ -156,19 +156,19 @@
     overview: {
       img: "./images/webui-overview.png",
       url: "http://127.0.0.1:4321 · Overview",
-      capKey: "setup.ui.cap1",
+      capKey: "plugin.ui.cap1",
       alt: "ARM Local WebUI — Overview and Telemetry",
     },
     vault: {
       img: "./images/webui-vault.png",
       url: "http://127.0.0.1:4321 · Memory Vault & Provenance",
-      capKey: "setup.ui.cap2",
+      capKey: "plugin.ui.cap2",
       alt: "ARM Local WebUI — Memory Vault and Provenance Drawer",
     },
     settings: {
       img: "./images/webui-settings.png",
       url: "http://127.0.0.1:4321 · Settings",
-      capKey: "setup.ui.cap3",
+      capKey: "plugin.ui.cap3",
       alt: "ARM Local WebUI — Model Settings and Presets",
     },
   };
@@ -213,13 +213,13 @@
 
   // 4b. Apple-style One-Line Install Dock
   const installCommands = {
-    pnpm: {
-      prompt: "$",
-      cmd: "pnpm add -g @windki/arm-cli && arm install all",
-    },
     npm: {
       prompt: "$",
       cmd: "npm i -g @windki/arm-cli && arm install all",
+    },
+    pnpm: {
+      prompt: "$",
+      cmd: "pnpm add -g @windki/arm-cli && arm install all",
     },
   };
   const installPrompt = document.getElementById("install-prompt");

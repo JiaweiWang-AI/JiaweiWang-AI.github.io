@@ -46,7 +46,7 @@
         <a href="#playground" data-i18n="nav.playground">Playground</a>
         <a href="#results" data-i18n="nav.results">Experiments</a>
         <a href="#case-study" data-i18n="nav.case">Case Study</a>
-        <a href="#setup" data-i18n="nav.setup">Install</a>
+        <a href="#plugin" data-i18n="nav.plugin">Plugin</a>
         <a href="#cite" data-i18n="nav.cite">Cite</a>
       </nav>
       <div class="hud-actions">
@@ -71,7 +71,7 @@
       <a href="#playground" data-i18n="nav.playground">Playground</a>
       <a href="#results" data-i18n="nav.results">Experiments</a>
       <a href="#case-study" data-i18n="nav.case">Case Study</a>
-      <a href="#setup" data-i18n="nav.setup">Install</a>
+      <a href="#plugin" data-i18n="nav.plugin">Plugin</a>
       <a href="#cite" data-i18n="nav.cite">Cite</a>
     </div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -122,13 +122,13 @@
         </div>
 
         <div class="hero-cta rv in d2">
-          <button class="btn" type="button" id="paper-placeholder-btn">
+          <button class="btn primary" type="button" id="paper-placeholder-btn">
             <i data-lucide="file-text" class="ic"></i>
-            <span data-i18n="hero.paperBtn">Paper</span> <span class="pill-soon" data-i18n="paper.status">Coming soon</span>
+            <span data-i18n="hero.paperBtn">Paper</span> <span class="pill-soon">Coming soon</span>
           </button>
-          <a class="btn primary" href="https://github.com/JiaweiWang-AI/ARM" target="_blank" rel="noopener">
+          <a class="btn" href="https://github.com/JiaweiWang-AI/ARM" target="_blank" rel="noopener">
             <i data-lucide="github" class="ic"></i>
-            <span data-i18n="hero.github">Research code</span>
+            <span data-i18n="hero.github">Research Code</span>
           </a>
           <a class="btn glass-green" href="#playground">
             <i data-lucide="bot" class="ic"></i>
@@ -140,13 +140,22 @@
           </a>
         </div>
 
-        <!-- Apple-Style ARM installation -->
-        <div class="install-dock rv in d2" id="install-dock" aria-label="Install ARM">
+        <!-- Elegant Plugin Spotlight Callout -->
+        <div class="hero-spotlight rv in d2" aria-label="ARM GitHub Plugin overview">
+          <span class="spotlight-ic" aria-hidden="true"><i data-lucide="sparkles" class="ic sm"></i></span>
+          <div class="spotlight-text">
+            <p class="spotlight-title" data-i18n="install.title">Give your coding agent persistent, non-blocking memory.</p>
+            <p class="spotlight-body" data-i18n="install.desc">Install the ARM plugin for DSH NEXT, Codex CLI, or Claude Code so your agent remembers project decisions across sessions — faster replies, leaner prompts, no stale conflicts, and every memory traceable to your real conversations.</p>
+          </div>
+        </div>
+
+        <!-- Apple-Style One-Line Plugin Install Bar -->
+        <div class="install-dock rv in d2" id="install-dock" aria-label="One-line plugin installer">
           <div class="install-dock-head">
             <span class="install-badge"><i data-lucide="terminal" class="ic xs"></i> <span data-i18n="install.badge">One-line install · v0.1.2</span></span>
             <div class="seg-control" id="install-tabs" role="tablist" aria-label="Install method">
-              <button type="button" role="tab" aria-selected="true" class="seg active" data-install="npm">npm</button>
-              <button type="button" role="tab" aria-selected="false" class="seg" data-install="pnpm">pnpm</button>
+              <button type="button" role="tab" aria-selected="true" class="seg active" data-install="npm" data-i18n="install.tabNpm">npm</button>
+              <button type="button" role="tab" aria-selected="false" class="seg" data-install="pnpm" data-i18n="install.tabPnpm">pnpm</button>
             </div>
           </div>
           <div class="install-cmd-row">
@@ -182,14 +191,14 @@
               <div class="claim-icon amber"><i data-lucide="shield-check" class="ic"></i></div>
               <h3 data-i18n="pillar.2.title">Provenance Verification</h3>
             </div>
-            <p class="claim-sub" data-i18n-html="pillar.2.sub">The <strong>Harness</strong> checks the structure of each entry and traces its sources before committing it.</p>
+            <p class="claim-sub" data-i18n-html="pillar.2.sub">The <strong>Harness</strong> checks each entry's structure and traces its source links before saving it.</p>
           </li>
           <li class="claim-card">
             <div class="claim-head">
               <div class="claim-icon green"><i data-lucide="git-compare-arrows" class="ic"></i></div>
               <h3 data-i18n="pillar.3.title">Delta Synchronization</h3>
             </div>
-            <p class="claim-sub" data-i18n-html="pillar.3.sub">The <strong>Reasoner</strong> receives only the semantic entries that changed since its last update.</p>
+            <p class="claim-sub" data-i18n-html="pillar.3.sub">The <strong>Reasoner</strong> receives only the semantic facts that changed since its last update.</p>
           </li>
         </ul>
 
@@ -219,6 +228,7 @@
         <div class="sec-head rv">
           <span class="sec-no" data-i18n="problem.eyebrow">01 · The Problem</span>
           <h2 id="problem-title" data-i18n="problem.title">Why memory shouldn't live inside your context.</h2>
+          <p class="sec-sub" data-i18n="problem.sub">After 100 sessions on LongMemEval-S, stuffing raw history into the prompt degrades accuracy — and managing memory inside the same prompt hurts even more.</p>
         </div>
 
         <!-- Visual 3-Paradigm Context Window Comparison (Visual-First, Zero Prose Bloat) -->
@@ -231,7 +241,7 @@
                 <span class="p-sub" data-i18n="problem.full.sub">Long-Context Degradation</span>
               </div>
               <div class="p-score-wrap">
-                <strong class="p-score orange">48.2%</strong>
+                <strong class="p-score orange">48.3%</strong>
                 <span class="p-score-lbl" data-i18n="problem.metricLbl">100-session acc.</span>
               </div>
             </div>
@@ -262,7 +272,7 @@
                 <span class="p-sub" data-i18n="problem.in.sub">Context Competition</span>
               </div>
               <div class="p-score-wrap">
-                <strong class="p-score red">37.8%</strong>
+                <strong class="p-score red">37.7%</strong>
                 <span class="p-score-lbl" data-i18n="problem.metricLbl">100-session acc.</span>
               </div>
             </div>
@@ -295,7 +305,7 @@
                 <span class="p-sub" data-i18n="problem.arm.sub">Reasoning–Memory Decoupling</span>
               </div>
               <div class="p-score-wrap">
-                <strong class="p-score green">67.5%</strong>
+                <strong class="p-score green">67.7%</strong>
                 <span class="p-score-lbl" data-i18n="problem.metricLbl">100-session acc.</span>
               </div>
             </div>
@@ -361,7 +371,7 @@
         <div class="sec-head rv">
           <span class="sec-no" data-i18n="pg.eyebrow">02 · Interactive Playground</span>
           <h2 id="pg-title" data-i18n="pg.title">Build, verify, and sync memory step by step.</h2>
-          <p class="sec-sub" data-i18n="pg.sub">Try a scenario and select a fact to see its source. The scenarios are scripted and the context bars are illustrative.</p>
+          <p class="sec-sub" data-i18n="pg.sub">Try a scenario and click any fact card to trace its source. Scenarios are scripted and context bars are illustrative.</p>
         </div>
 
         <div class="pg-shell rv" id="pg-root" data-mode="arm">
@@ -403,7 +413,7 @@
             </button>
             <button type="button" class="act-btn act-red" id="act-fault">
               <span class="act-ic"><i data-lucide="shield-alert" class="ic sm"></i></span>
-              <span class="act-txt"><strong data-i18n="pg.act.fault.title">Test a broken link</strong><small data-i18n="pg.act.fault.sub">Invalid candidate · Provenance gate</small></span>
+              <span class="act-txt"><strong data-i18n="pg.act.fault.title">Test a broken link</strong><small data-i18n="pg.act.fault.sub">Blocked by Harness</small></span>
             </button>
           </div>
 
@@ -558,6 +568,7 @@
         <div class="sec-head rv">
           <span class="sec-no" data-i18n="exp.eyebrow">03 · Experiments · KDD 2027</span>
           <h2 id="results-title" data-i18n="exp.title">Built for long horizons. Proven across benchmarks.</h2>
+          <p class="sec-sub" data-i18n="exp.sub">Evaluated across LoCoMo, LongMemEval, and AgentMemoryBench for accuracy, context scaling, streaming speed, and provenance grounding.</p>
         </div>
 
         <ul class="kpi-strip rv" aria-label="Key experimental highlights">
@@ -566,12 +577,12 @@
               <span class="kpi-ic blue"><i data-lucide="trending-up" class="ic lg"></i></span>
               <span class="kpi-tag" data-i18n="kpi.1.tag">LongMemEval-S</span>
             </div>
-            <strong class="blue count-up" data-target="67.5" data-suffix="%">67.5%</strong>
+            <strong class="blue count-up" data-target="67.7" data-suffix="%">67.7%</strong>
             <span class="kpi-title" data-i18n="kpi.1.title">100-session QA accuracy</span>
             <div class="kpi-bars" aria-label="Accuracy comparison">
-              <div class="kbar-row is-ours"><span>ARM</span><div class="kbar-track"><div class="kbar-fill blue" style="width:67.5%"></div></div><span>67.5%</span></div>
-              <div class="kbar-row"><span>Full</span><div class="kbar-track"><div class="kbar-fill orange" style="width:48.2%"></div></div><span>48.2%</span></div>
-              <div class="kbar-row"><span>In-Ctx</span><div class="kbar-track"><div class="kbar-fill red" style="width:37.8%"></div></div><span>37.8%</span></div>
+              <div class="kbar-row is-ours"><span>ARM</span><div class="kbar-track"><div class="kbar-fill blue" style="width:67.7%"></div></div><span>67.7%</span></div>
+              <div class="kbar-row"><span>Full</span><div class="kbar-track"><div class="kbar-fill orange" style="width:48.3%"></div></div><span>48.3%</span></div>
+              <div class="kbar-row"><span>In-Ctx</span><div class="kbar-track"><div class="kbar-fill red" style="width:37.7%"></div></div><span>37.7%</span></div>
             </div>
           </li>
           <li class="kpi-card">
@@ -579,11 +590,11 @@
               <span class="kpi-ic green"><i data-lucide="zap" class="ic lg"></i></span>
               <span class="kpi-tag" data-i18n="kpi.2.tag">Streaming · 272</span>
             </div>
-            <strong class="green count-up" data-target="49.1" data-prefix="−" data-suffix="%">−49.1%</strong>
-            <span class="kpi-title" data-i18n="kpi.2.title">Time vs. estimated serial run</span>
+            <strong class="green count-up" data-target="53.5" data-prefix="−" data-suffix="%">−53.5%</strong>
+            <span class="kpi-title" data-i18n="kpi.2.title">Runtime vs. synchronous ARM</span>
             <div class="kpi-bars" aria-label="Streaming runtime comparison">
-              <div class="kbar-row is-ours"><span>ARM</span><div class="kbar-track"><div class="kbar-fill green" style="width:51%"></div></div><span>19.4k s</span></div>
-              <div class="kbar-row"><span>Est. sync</span><div class="kbar-track"><div class="kbar-fill muted" style="width:100%"></div></div><span>38.1k s</span></div>
+              <div class="kbar-row is-ours"><span>ARM</span><div class="kbar-track"><div class="kbar-fill green" style="width:46.5%"></div></div><span>19.4k s</span></div>
+              <div class="kbar-row"><span>Sync</span><div class="kbar-track"><div class="kbar-fill muted" style="width:100%"></div></div><span>41.8k s</span></div>
             </div>
           </li>
           <li class="kpi-card">
@@ -592,7 +603,7 @@
               <span class="kpi-tag" data-i18n="kpi.3.tag">LoCoMo · Qwen3.5-Plus</span>
             </div>
             <strong class="amber count-up" data-target="0.86" data-decimals="2" data-suffix=" s">0.86 s</strong>
-            <span class="kpi-title" data-i18n="kpi.3.title">Mean memory construction time per turn</span>
+            <span class="kpi-title" data-i18n="kpi.3.title">Mean build time per turn</span>
             <div class="kpi-bars" aria-label="Memory update speed comparison">
               <div class="kbar-row is-ours"><span>ARM</span><div class="kbar-track"><div class="kbar-fill amber" style="width:44%"></div></div><span>0.86 s</span></div>
               <div class="kbar-row"><span>Mem0</span><div class="kbar-track"><div class="kbar-fill muted" style="width:55%"></div></div><span>1.08 s</span></div>
@@ -671,11 +682,11 @@
             </div>
           </div>
           <div class="highlight-pills">
-            <span class="hpill green"><i data-lucide="zap" class="ic sm"></i> −49.1% vs. estimated serial time</span>
-            <span class="hpill blue"><i data-lucide="trending-up" class="ic sm"></i> +8.0% Single-hop / +47.1% Open-domain vs. Mem0</span>
+            <span class="hpill green"><i data-lucide="zap" class="ic sm"></i> −53.5% Total Execution Time vs. ARM-Sync</span>
+            <span class="hpill blue"><i data-lucide="trending-up" class="ic sm"></i> +8.0% Single-hop / +45.8% Open-domain vs. Mem0</span>
             <span class="hpill amber"><i data-lucide="clock" class="ic sm"></i> −12.5% Foreground Latency vs. A-MEM</span>
           </div>
-          <p class="timing-note" data-i18n="timing.note">We estimate serial time by adding the overlap between foreground processing (including judging) and background updates to the elapsed time. The 49.1% reduction compares totals across ten conversations.</p>
+          <p class="exp-note" data-i18n="exp.rq5.note">ARM runs background memory updates in parallel with answering queries, while ARM-Sync waits for pending updates to finish before answering.</p>
           <div class="svg-stage" id="rq5-chart"></div>
           <details class="data-fold">
             <summary><span>Full Table · Table 5 (Online Streaming)</span><span class="plus" aria-hidden="true">+</span></summary>
@@ -813,7 +824,7 @@
             <div class="panel-toolbar">
               <div class="highlight-pills" style="margin:0;">
                 <span class="hpill blue"><i data-lucide="trending-up" class="ic sm"></i> LongMemEval-M · Overall accuracy</span>
-                <span class="hpill green"><i data-lucide="zap" class="ic sm"></i> ARM 56.2% · Full-Context 6.8%</span>
+                <span class="hpill green"><i data-lucide="zap" class="ic sm"></i> ARM 56.2% vs. Full-Context 6.8% (8.3×)</span>
                 <span class="hpill amber"><i data-lucide="database" class="ic sm"></i> ~1.5M Tokens · 12× Context Window</span>
               </div>
             </div>
@@ -861,7 +872,7 @@
         <div class="sec-head rv">
           <span class="sec-no" data-i18n="case.eyebrow">04 · Case Study · RQ6</span>
           <h2 id="case-title" data-i18n="case.title">One preference update. Full provenance trace.</h2>
-          <p class="sec-lead" data-i18n="case.sub">In this example, ARM traces a meeting change from 9 AM to 3 PM and uses the updated time.</p>
+          <p class="sec-sub" data-i18n="case.sub">In this example, ARM tracks a meeting change from 9:00 AM to 3:00 PM, marks the old fact superseded, and answers using the verified update.</p>
         </div>
 
         <div class="case-stage rv">
@@ -881,33 +892,34 @@
       </div>
     </section>
 
-    <!-- ═══════════════════════════ 05 SETUP & LOCAL WEBUI ═══════════════════════════ -->
-    <section class="sec sec-tint" id="setup" aria-labelledby="setup-title">
+    <!-- ═══════════════════════════ 05 PLUGIN & LOCAL WEBUI ═══════════════════════════ -->
+    <section class="sec sec-tint" id="plugin" aria-labelledby="plugin-title">
       <div class="wrap">
         <div class="sec-head rv">
-          <span class="sec-no" data-i18n="setup.eyebrow">05 · Installation &amp; Local WebUI</span>
-          <h2 id="setup-title" data-i18n="setup.title">Use ARM with your coding agent.</h2>
+          <span class="sec-no" data-i18n="plugin.eyebrow">05 · Plugin &amp; Local WebUI</span>
+          <h2 id="plugin-title" data-i18n="plugin.title">Use ARM with your coding agent.</h2>
+          <p class="sec-sub" data-i18n="plugin.sub">Install once to give DSH NEXT, Codex CLI, or Claude Code persistent background memory — stored as readable Obsidian Markdown (.arm/memories.md) with a local WebUI (arm ui).</p>
         </div>
 
-        <div class="setup-flow-bar rv">
+        <div class="plugin-flow-bar rv">
           <div class="pflow-chip">
             <span class="p-icon blue"><i data-lucide="terminal" class="ic"></i></span>
             <div>
-              <strong data-i18n="setup.step1.title">1. Install CLI</strong>
+              <strong data-i18n="plugin.step1.title">1. Install CLI</strong>
               <code>npm i -g @windki/arm-cli</code>
             </div>
           </div>
           <div class="pflow-chip">
             <span class="p-icon green"><i data-lucide="plug" class="ic"></i></span>
             <div>
-              <strong data-i18n="setup.step2.title">2. Attach host</strong>
+              <strong data-i18n="plugin.step2.title">2. Attach host</strong>
               <code>arm install all</code>
             </div>
           </div>
           <div class="pflow-chip">
             <span class="p-icon amber"><i data-lucide="layout-dashboard" class="ic"></i></span>
             <div>
-              <strong data-i18n="setup.step3.title">3. Open arm ui</strong>
+              <strong data-i18n="plugin.step3.title">3. Open arm ui</strong>
               <code>arm ui --open</code>
             </div>
           </div>
@@ -917,12 +929,12 @@
           <div class="webui-showcase-head">
             <div>
               <span class="fig-badge"><i data-lucide="monitor" class="ic sm"></i> Local WebUI · arm ui</span>
-              <h3 class="plate-title" id="webui-caption" data-i18n="setup.ui.cap1">Version, active facts, cache hit rate, latency, Verify &amp; Drain.</h3>
+              <h3 class="plate-title" id="webui-caption" data-i18n="plugin.ui.cap1">Inspect daemon status, memory version, active facts, cache hit rate, and latency — or run Verify &amp; Drain in one click.</h3>
             </div>
             <div class="seg-control" id="webui-tabs" role="tablist" aria-label="Local WebUI views">
-              <button type="button" role="tab" aria-selected="true" class="seg active" data-ui="overview" data-i18n="setup.ui.tab1">Overview</button>
-              <button type="button" role="tab" aria-selected="false" class="seg" data-ui="vault" data-i18n="setup.ui.tab2">Vault &amp; Provenance</button>
-              <button type="button" role="tab" aria-selected="false" class="seg" data-ui="settings" data-i18n="setup.ui.tab3">Settings</button>
+              <button type="button" role="tab" aria-selected="true" class="seg active" data-ui="overview" data-i18n="plugin.ui.tab1">Overview</button>
+              <button type="button" role="tab" aria-selected="false" class="seg" data-ui="vault" data-i18n="plugin.ui.tab2">Vault &amp; Provenance</button>
+              <button type="button" role="tab" aria-selected="false" class="seg" data-ui="settings" data-i18n="plugin.ui.tab3">Settings</button>
             </div>
           </div>
           <div class="macos-frame">
@@ -935,13 +947,13 @@
             <img id="webui-img" src="./images/webui-overview.png" alt="ARM Local WebUI — Overview and Telemetry" loading="lazy">
           </div>
           <div class="host-strip">
-            <span class="host-strip-lbl" data-i18n="setup.hosts.lbl">Host support</span>
+            <span class="host-strip-lbl" data-i18n="plugin.hosts.lbl">Host support</span>
             <div class="host-pills">
-              <span class="host-pill"><i data-lucide="check-circle-2" class="ic xs"></i> DSH NEXT · <span data-i18n="setup.hosts.ready">Ready</span></span>
-              <span class="host-pill"><i data-lucide="check-circle-2" class="ic xs"></i> Codex CLI · <span data-i18n="setup.hosts.ready">Ready</span></span>
-              <span class="host-pill"><i data-lucide="check-circle-2" class="ic xs"></i> Claude Code · <span data-i18n="setup.hosts.ready">Ready</span></span>
-              <span class="host-pill soon"><i data-lucide="clock" class="ic xs"></i> OpenClaw · <span data-i18n="setup.hosts.soon">Coming Soon</span></span>
-              <span class="host-pill soon"><i data-lucide="clock" class="ic xs"></i> Hermes · <span data-i18n="setup.hosts.soon">Coming Soon</span></span>
+              <span class="host-pill"><i data-lucide="check-circle-2" class="ic xs"></i> DSH NEXT · <span data-i18n="plugin.hosts.ready">Ready</span></span>
+              <span class="host-pill"><i data-lucide="check-circle-2" class="ic xs"></i> Codex CLI · <span data-i18n="plugin.hosts.ready">Ready</span></span>
+              <span class="host-pill"><i data-lucide="check-circle-2" class="ic xs"></i> Claude Code · <span data-i18n="plugin.hosts.ready">Ready</span></span>
+              <span class="host-pill soon"><i data-lucide="clock" class="ic xs"></i> OpenClaw · <span data-i18n="plugin.hosts.soon">Coming Soon</span></span>
+              <span class="host-pill soon"><i data-lucide="clock" class="ic xs"></i> Hermes · <span data-i18n="plugin.hosts.soon">Coming Soon</span></span>
             </div>
           </div>
         </div>
@@ -988,8 +1000,6 @@
       <p><strong>ARM</strong> · Memory in the Background · KDD 2027</p>
       <p class="footer-links">
         <a href="https://github.com/JiaweiWang-AI/ARM" target="_blank" rel="noopener">GitHub</a>
-        <span>·</span>
-        <a href="LICENSE.txt">License</a>
         <span>·</span>
         <a href="#top">Back to top ↑</a>
       </p>

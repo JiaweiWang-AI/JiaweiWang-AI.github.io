@@ -462,9 +462,6 @@ h1, h2, h3, h4, p, ul, ol, pre, dl, dd { margin: 0; }
 .acad-table tbody tr:last-child td, .acad-table tbody tr:last-child th { border-bottom: 0; }
 .acad-table tbody tr:hover td, .acad-table tbody tr:hover th { background: var(--bg1); }
 .acad-table tr.row-ours td, .acad-table tr.row-ours th { background: var(--green-soft); color: var(--green); font-weight: 700; }
-/* In these score tables, weight denotes a leading score and the tint identifies ARM. */
-:is(#rq1-tbody, #rq2-tbody, #longmem-tbody) tr.row-ours td.num { font-weight: 400; }
-:is(#rq1-tbody, #rq2-tbody, #longmem-tbody) td.num strong { font-weight: 750; }
 .check-yes { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-weight: 800; font-size: 14px; }
 .check-no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bg2); color: var(--ink-3); font-size: 13px; }
 .badge-cat { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--bg2); color: var(--ink-3); }
@@ -1364,7 +1361,7 @@ h1, h2, h3, h4, p, ul, ol, pre, dl, dd { margin: 0; }
 
 /* ==========================================================================
    V2 UPGRADES: APPLE ONE-LINE INSTALL BAR, CLEAR PROBLEM/KPI CARDS,
-   PLAYGROUND NARRATOR, SETUP & WEBUI SHOWCASE, BILINGUAL TOGGLE
+   PLAYGROUND NARRATOR, PLUGIN & WEBUI SHOWCASE, BILINGUAL TOGGLE
    ========================================================================== */
 .lang-btn {
   display: inline-flex; align-items: center; gap: 6px;
@@ -1375,9 +1372,55 @@ h1, h2, h3, h4, p, ul, ol, pre, dl, dd { margin: 0; }
 }
 .lang-btn:hover { border-color: var(--blue); color: var(--blue); }
 
-/* Apple-Style Frosted One-Line Install Bar (Directly Under Hero CTA) */
-.install-dock {
+/* Elegant Apple-Style Plugin Spotlight Banner (Below Hero CTA, Above Install Dock) */
+.hero-spotlight {
+  position: relative;
   margin: 26px auto 0; max-width: 820px; text-align: left;
+  display: flex; align-items: flex-start; gap: 15px;
+  padding: 17px 22px; border-radius: 20px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(135deg, rgba(0, 113, 227, 0.055) 0%, rgba(0, 156, 100, 0.05) 100%) padding-box,
+    linear-gradient(var(--panel), var(--panel)) padding-box,
+    linear-gradient(125deg, rgba(0, 113, 227, 0.45), rgba(0, 156, 100, 0.40), rgba(0, 113, 227, 0.18)) border-box;
+  box-shadow:
+    0 14px 36px -12px rgba(0, 113, 227, 0.18),
+    0 2px 10px rgba(0, 0, 0, 0.035);
+  overflow: hidden;
+}
+[data-theme="dark"] .hero-spotlight {
+  background:
+    linear-gradient(135deg, rgba(41, 151, 255, 0.12) 0%, rgba(40, 209, 150, 0.09) 100%) padding-box,
+    linear-gradient(var(--panel), var(--panel)) padding-box,
+    linear-gradient(125deg, rgba(41, 151, 255, 0.48), rgba(40, 209, 150, 0.42), rgba(41, 151, 255, 0.22)) border-box;
+  box-shadow:
+    0 16px 40px -12px rgba(41, 151, 255, 0.24),
+    0 2px 12px rgba(0, 0, 0, 0.36);
+}
+.hero-spotlight::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+  background: linear-gradient(90deg, var(--blue), #00a37a);
+  opacity: 0.78; pointer-events: none;
+}
+.spotlight-ic {
+  width: 36px; height: 36px; border-radius: 12px; flex: none; margin-top: 2px;
+  display: grid; place-items: center; color: #ffffff;
+  background: linear-gradient(135deg, var(--blue), #00a37a);
+  box-shadow: 0 6px 16px -4px rgba(0, 113, 227, 0.42);
+}
+.spotlight-text { flex: 1; min-width: 0; }
+.spotlight-title {
+  margin: 0 0 5px; font-size: 15.5px; font-weight: 730; line-height: 1.4;
+  color: var(--ink); letter-spacing: -0.012em;
+}
+.spotlight-body {
+  margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-2);
+  letter-spacing: -0.005em;
+}
+
+/* Apple-Style Frosted One-Line Install Bar (Directly Under Spotlight) */
+.install-dock {
+  margin: 14px auto 0; max-width: 820px; text-align: left;
   background: var(--glass);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -1387,6 +1430,9 @@ h1, h2, h3, h4, p, ul, ol, pre, dl, dd { margin: 0; }
 .install-dock-head {
   display: flex; align-items: center; justify-content: space-between;
   gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.exp-note {
+  margin: -4px 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--ink-3);
 }
 .install-badge {
   display: inline-flex; align-items: center; gap: 6px;
@@ -1508,8 +1554,8 @@ h1, h2, h3, h4, p, ul, ol, pre, dl, dd { margin: 0; }
 .kbar-fill.red { background: var(--red); opacity: 0.7; }
 .kbar-fill.muted { background: var(--ink-3); opacity: 0.4; }
 
-/* 05 · ARM installation & Local WebUI Showcase */
-.setup-flow-bar {
+/* 05 · Visual-First Plugin & Local WebUI Showcase */
+.plugin-flow-bar {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
   margin-bottom: 20px;
 }
@@ -1578,7 +1624,14 @@ h1, h2, h3, h4, p, ul, ol, pre, dl, dd { margin: 0; }
 }
 
 @media (max-width: 900px) {
-  .setup-flow-bar { grid-template-columns: 1fr; }
+  .plugin-flow-bar { grid-template-columns: 1fr; }
 }
 
-.timing-note { margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .highlight-pills, .hpill, .case-stage > * { min-width: 0; max-width: 100%; }
+  .hpill, .prov-node, .case-zone .status-pill { white-space: normal; overflow-wrap: anywhere; }
+  .hpill { border-radius: 16px; }
+  .case-stage { grid-template-columns: minmax(0, 1fr); padding: 12px; overflow-wrap: anywhere; }
+  .case-canvas-card, .case-zone, .prov-chain { padding: 12px; }
+  .cz-head, .case-controls-top { flex-wrap: wrap; gap: 6px; }
+}

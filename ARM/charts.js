@@ -132,10 +132,10 @@
     svg += linesSvg + markersSvg + labelsSvg + `</svg>`;
 
     const glassRed = teaserVisible["Full-Context"]
-      ? `<div class="glass-callout red" style="right:2.5%; top:3.5%; --d:520ms">Long-Context Degradation<span>Full-Context drops 79.7% → 48.2%</span></div>`
+      ? `<div class="glass-callout red" style="right:2.5%; top:3.5%; --d:520ms">Long-Context Degradation<span>Full-Context drops 80.0% → 48.3%</span></div>`
       : "";
     const glassTeal = teaserVisible["In-Context"]
-      ? `<div class="glass-callout teal" style="left:11%; top:56%; --d:600ms">Reasoning–Memory Context Competition<span>In-Context drops 79.2% → 37.8%</span></div>`
+      ? `<div class="glass-callout teal" style="left:11%; top:56%; --d:600ms">Reasoning–Memory Context Competition<span>In-Context drops 80.0% → 37.7%</span></div>`
       : "";
 
     host.innerHTML = svg + glassRed + glassTeal;
@@ -368,17 +368,16 @@
       svg += `</svg>`;
       host.innerHTML = svg;
     } else {
-      const W = 920, H = 290, m = { t: 18, r: 194, b: 22, l: 139 };
-      const iw = W - m.l - m.r, ih = H - m.t - m.b, maxS = 43000, rowH = ih / items.length;
+      const W = 920, H = 290, m = { t: 18, r: 170, b: 22, l: 135 };
+      const iw = W - m.l - m.r, ih = H - m.t - m.b, maxS = 44000, rowH = ih / items.length;
       let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Online streaming total execution time.">`;
       items.forEach((it, idx) => {
         const y = m.t + idx * rowH + 5, bh = Math.min(27, rowH - 10), tw = (it.total / maxS) * iw;
-        const timeLabel = it.isSync ? "Serial (est.)" : it.name;
         const fill = it.isOurs ? cvar("--green") : (it.isSync ? cvar("--amber") : cvar("--line-2"));
         const delay = idx * 45;
-        svg += `<text x="${m.l - 14}" y="${y + bh / 2 + 5}" text-anchor="end" fill="${it.isOurs ? "var(--green)" : "var(--ink)"}" font-size="14" font-weight="${it.isOurs ? 750 : 550}">${timeLabel}</text>`;
-        svg += `<rect class="tip-target bar-grow-x" style="--d:${delay}ms" x="${m.l}" y="${y}" width="${tw.toFixed(1)}" height="${bh}" rx="7" fill="${fill}" data-tip="<strong>${timeLabel}</strong><br>Total: <b>${fmtNum(it.total)} s</b>"/>`;
-        svg += `<text class="label-fade chart-val" style="--d:${delay + 210}ms" x="${m.l + tw + 10}" y="${y + bh / 2 + 5}" fill="${it.isOurs ? "var(--green)" : "var(--ink-2)"}" font-size="13" font-family="var(--mono)" font-weight="${it.isOurs ? 800 : 550}">${fmtNum(it.total)} s${it.isOurs ? " (−49.1% vs. est.)" : ""}</text>`;
+        svg += `<text x="${m.l - 14}" y="${y + bh / 2 + 5}" text-anchor="end" fill="${it.isOurs ? "var(--green)" : "var(--ink)"}" font-size="14" font-weight="${it.isOurs ? 750 : 550}">${it.name}</text>`;
+        svg += `<rect class="tip-target bar-grow-x" style="--d:${delay}ms" x="${m.l}" y="${y}" width="${tw.toFixed(1)}" height="${bh}" rx="7" fill="${fill}" data-tip="<strong>${it.name}</strong><br>Total: <b>${fmtNum(it.total)} s</b> · Late: ${it.late} s/QA"/>`;
+        svg += `<text class="label-fade chart-val" style="--d:${delay + 210}ms" x="${m.l + tw + 10}" y="${y + bh / 2 + 5}" fill="${it.isOurs ? "var(--green)" : "var(--ink-2)"}" font-size="13" font-family="var(--mono)" font-weight="${it.isOurs ? 800 : 550}">${fmtNum(it.total)} s${it.isOurs ? " (−53.5% vs. Sync)" : ""}</text>`;
       });
       svg += `</svg>`;
       host.innerHTML = svg;
@@ -395,7 +394,7 @@
         <td class="num">${it.open.toFixed(1)}</td>
         <td class="num">${it.late.toFixed(1)}</td>
         <td class="num">${it.mem == null ? "—" : fmtNum(it.mem)}</td>
-        <td class="num">${fmtNum(it.total)}${it.isSync ? " (est.)" : ""}</td>
+        <td class="num">${fmtNum(it.total)}</td>
       </tr>
     `).join("");
   }
@@ -439,9 +438,9 @@
       const fic = D.contextCompetition.fixedControl["In-Context"][rq4Idx];
       const farm = D.contextCompetition.fixedControl["ARM"][rq4Idx];
       readout.innerHTML = `
-        <div class="h-card"><div class="h-name">Full-Context · Fixed-Question Control · ${HName}</div><div class="h-acc" style="color:var(--orange)">${ffc.toFixed(1)}%</div><div class="h-tok">−49.9% decline (H5 → H100)</div></div>
-        <div class="h-card"><div class="h-name">In-Context · Fixed-Question Control · ${HName}</div><div class="h-acc" style="color:var(--teal)">${fic.toFixed(1)}%</div><div class="h-tok">−40.0% decline (H5 → H100)</div></div>
-        <div class="h-card ours"><div class="h-name">ARM (Ours) · Fixed-Question Control · ${HName}</div><div class="h-acc" style="color:var(--green)">${farm.toFixed(1)}%</div><div class="h-tok">Only −19.3% decline (H5 → H100)</div></div>
+        <div class="h-card"><div class="h-name">Full-Context · Fixed-Question Control · ${HName}</div><div class="h-acc" style="color:var(--orange)">${ffc.toFixed(1)}%</div><div class="h-tok">−50.0% decline (H5 → H100)</div></div>
+        <div class="h-card"><div class="h-name">In-Context · Fixed-Question Control · ${HName}</div><div class="h-acc" style="color:var(--teal)">${fic.toFixed(1)}%</div><div class="h-tok">−39.5% decline (H5 → H100)</div></div>
+        <div class="h-card ours"><div class="h-name">ARM (Ours) · Fixed-Question Control · ${HName}</div><div class="h-acc" style="color:var(--green)">${farm.toFixed(1)}%</div><div class="h-tok">Only −18.2% decline (H5 → H100)</div></div>
       `;
     }
 
@@ -592,16 +591,10 @@
     bindTips(host);
     animateStage(host, forceReplay);
 
-    const bestScore = (key, i) => Math.max(...D.ablation.map(item => item[key][i]));
-    function ablationScore(item, key, i) {
-      const value = item[key][i];
-      const label = value.toFixed(1);
-      return value === bestScore(key, i) ? `<strong>${label}</strong>` : label;
-    }
     tbody.innerHTML = D.ablation.map((item, idx) => `
       <tr class="row-anim ${item.isOurs ? "row-ours" : ""}" style="--rd:${idx * 24}ms">
         <th scope="row">${item.name}</th>
-        ${[0, 1, 2, 3].map(i => `<td class="num">${ablationScore(item, "f1", i)} / ${ablationScore(item, "b1", i)}</td>`).join("")}
+        ${[0, 1, 2, 3].map(i => `<td class="num">${item.f1[i].toFixed(1)} / ${item.b1[i].toFixed(1)}</td>`).join("")}
         <td class="num">${item.tokens.join(" / ")}</td>
       </tr>
     `).join("");
@@ -678,9 +671,6 @@
     const metrics = D.longMemEvalM.metrics, methods = D.longMemEvalM.methods;
     const W = 900, H = 315, m = { t: 30, r: 22, b: 64, l: 50 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b, yOf = v => m.t + ((96 - v) / 96) * ih;
-    const scoreText = (method, value) => value.toFixed(
-      method.name === "Naive RAG" || method.name === "Mem0" ? 0 : 1
-    );
     const groupW = iw / metrics.length, colors = ["#e05a1b", "#7f94b0", "#0b8f84", cvar("--blue")];
 
     let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="LongMemEval-M accuracy chart.">`;
@@ -697,9 +687,9 @@
       methods.forEach((meth, mi) => {
         const val = meth.values[ci], x = gx + pad + mi * bw, y = yOf(val);
         const dly = ci * 55 + mi * 20;
-        svg += `<rect class="tip-target bar-grow-y" style="--d:${dly}ms" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(10, bw - 3).toFixed(1)}" height="${(yOf(0) - y).toFixed(1)}" rx="4" fill="${colors[mi]}" opacity="${meth.isOurs ? 1 : 0.82}" data-tip="<strong>${meth.name} · ${met}</strong><br><b>${scoreText(meth, val)}%</b>"/>`;
+        svg += `<rect class="tip-target bar-grow-y" style="--d:${dly}ms" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(10, bw - 3).toFixed(1)}" height="${(yOf(0) - y).toFixed(1)}" rx="4" fill="${colors[mi]}" opacity="${meth.isOurs ? 1 : 0.82}" data-tip="<strong>${meth.name} · ${met}</strong><br><b>${val.toFixed(1)}%</b>"/>`;
         if (meth.isOurs) {
-          lmLabels += `<text class="label-fade chart-val" style="--d:${dly + 220}ms" x="${(x + (bw - 3) / 2).toFixed(1)}" y="${Math.max(m.t - 6, y - 8).toFixed(1)}" text-anchor="middle" fill="var(--blue)" font-size="12.5" font-family="var(--mono)" font-weight="800">${scoreText(meth, val)}</text>`;
+          lmLabels += `<text class="label-fade chart-val" style="--d:${dly + 220}ms" x="${(x + (bw - 3) / 2).toFixed(1)}" y="${Math.max(m.t - 6, y - 8).toFixed(1)}" text-anchor="middle" fill="var(--blue)" font-size="12.5" font-family="var(--mono)" font-weight="800">${val.toFixed(1)}</text>`;
         }
       });
     });
@@ -717,14 +707,11 @@
     animateStage(lmHost, forceReplay);
 
     if (lmTbody) {
-      // The reported SS-P scores do not establish a unique winner at the available precision.
-      const bestByCol = metrics.map((metric, ci) =>
-        metric === "SS-P" ? null : Math.max(...methods.map(mt => mt.values[ci]))
-      );
+      const bestByCol = metrics.map((_, ci) => Math.max(...methods.map(mt => mt.values[ci])));
       lmTbody.innerHTML = methods.map((mt, idx) => `
         <tr class="row-anim ${mt.isOurs ? "row-ours" : ""}" style="--rd:${idx * 26}ms">
           <th scope="row">${mt.name}</th>
-          ${mt.values.map((v, ci) => `<td class="num">${v === bestByCol[ci] ? `<strong>${scoreText(mt, v)}</strong>` : scoreText(mt, v)}</td>`).join("")}
+          ${mt.values.map((v, ci) => `<td class="num">${v === bestByCol[ci] ? `<strong>${v.toFixed(1)}</strong>` : v.toFixed(1)}</td>`).join("")}
         </tr>
       `).join("");
     }
