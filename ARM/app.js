@@ -211,29 +211,29 @@
 
   applyLanguage();
 
-  // 4b. Apple-style One-Line Install Dock
-  const installCommands = {
-    npm: {
-      prompt: "$",
-      cmd: "npm i -g @windki/arm-cli && arm install all",
-    },
-    pnpm: {
-      prompt: "$",
-      cmd: "pnpm add -g @windki/arm-cli && arm install all",
-    },
-  };
-  const installPrompt = document.getElementById("install-prompt");
+  // 4b. Keep the clone/build steps in the HTML usable without JavaScript.
   const installCmd = document.getElementById("install-cmd");
+  const setupCommands = installCmd.textContent.split("\n").slice(0, -1);
+  const hostOptions = {
+    codex: "codex --scope workspace",
+    claude: "claude --scope workspace",
+    dsh: "dsh --profile desktop",
+  };
+  const installDsh = document.getElementById("install-dsh");
   const installCopyBtn = document.getElementById("install-copy-btn");
   const installCopyLbl = document.getElementById("install-copy-lbl");
   let installCopyTimer = null;
 
   document.querySelectorAll("#install-tabs .seg").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const item = installCommands[btn.dataset.install];
-      if (!item) return;
-      if (installPrompt) installPrompt.textContent = item.prompt;
-      if (installCmd) installCmd.textContent = item.cmd;
+      const host = btn.dataset.install;
+      if (!Object.hasOwn(hostOptions, host)) return;
+      const attach = `node "$HOME/ARM-Plugin" install ${hostOptions[host]}`;
+      installCmd.textContent = [...setupCommands, attach].join("\n");
+      installDsh.hidden = host !== "dsh";
+      clearTimeout(installCopyTimer);
+      installCopyBtn.classList.remove("copied");
+      installCopyLbl.textContent = window.tArm("install.copy");
       document.querySelectorAll("#install-tabs .seg").forEach((b) => {
         const on = b === btn;
         b.classList.toggle("active", on);

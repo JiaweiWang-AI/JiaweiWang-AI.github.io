@@ -1445,16 +1445,22 @@ h1, h2, h3, h4, p, ul, ol, pre, dl, dd { margin: 0; }
   background: var(--bg1); border: 1px solid var(--line-2);
   border-radius: 14px; padding: 10px 10px 10px 16px;
 }
-.install-prompt {
-  font-family: var(--mono); font-size: 13.5px; font-weight: 700;
-  color: var(--blue); user-select: none; flex: none;
-}
 .install-cmd-code {
-  flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap;
-  font-family: var(--mono); font-size: 13.5px; font-weight: 560;
-  color: var(--ink); scrollbar-width: none;
+  flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+  font: 500 12.5px/1.75 var(--mono); color: var(--ink);
 }
-.install-cmd-code::-webkit-scrollbar { display: none; }
+#install-dock { scroll-margin-top: 90px; }
+.plugin-guide { font-size: 13px; font-weight: 600; color: var(--blue); }
+.plugin-guide:hover { text-decoration: underline; }
+.pflow-chip > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  #install-tabs { width: 100%; }
+  #install-tabs .seg { flex: 1; padding: 6px 2px; font-size: 12px; }
+  .install-dock { padding: 14px; }
+  .install-cmd-row { flex-direction: column; align-items: stretch; }
+  .install-cmd-code { flex: auto; font-size: 12px; }
+  #install-copy-btn { align-self: flex-end; }
+}
 .install-copy-btn {
   display: inline-flex; align-items: center; gap: 6px; flex: none;
   padding: 7px 14px; border-radius: 10px; border: 0; cursor: pointer;

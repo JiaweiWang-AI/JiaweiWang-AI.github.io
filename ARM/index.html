@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=723cb9ae">
   <script>
     try {
       var saved = localStorage.getItem("arm-theme");
@@ -130,6 +130,10 @@
             <i data-lucide="github" class="ic"></i>
             <span data-i18n="hero.github">Research Code</span>
           </a>
+          <a class="btn" href="https://github.com/JiaweiWang-AI/ARM-Plugin" target="_blank" rel="noopener">
+            <i data-lucide="plug" class="ic"></i>
+            <span data-i18n="nav.plugin">Plugin</span>
+          </a>
           <a class="btn glass-green" href="#playground">
             <i data-lucide="bot" class="ic"></i>
             <span data-i18n="hero.tryPg">Try Playground</span>
@@ -144,37 +148,34 @@
         <div class="hero-spotlight rv in d2" aria-label="ARM GitHub Plugin overview">
           <span class="spotlight-ic" aria-hidden="true"><i data-lucide="sparkles" class="ic sm"></i></span>
           <div class="spotlight-text">
-            <p class="spotlight-title" data-i18n="install.title">Give your coding agent persistent, non-blocking memory.</p>
-            <p class="spotlight-body" data-i18n="install.desc">Install the ARM plugin for DSH NEXT, Codex CLI, or Claude Code so your agent remembers project decisions across sessions — faster replies, leaner prompts, no stale conflicts, and every memory traceable to your real conversations.</p>
+            <p class="spotlight-title" data-i18n="install.title">Give your coding agent a memory across sessions.</p>
+            <p class="spotlight-body" data-i18n="install.desc">Choose your agent and run the commands in a trusted project. Keep the checkout in place so the hooks can find it.</p>
           </div>
         </div>
 
-        <!-- Apple-Style One-Line Plugin Install Bar -->
-        <div class="install-dock rv in d2" id="install-dock" aria-label="One-line plugin installer">
+        <!-- GitHub source installation -->
+        <div class="install-dock rv in d2" id="install-dock" aria-label="Install the plugin from GitHub">
           <div class="install-dock-head">
-            <span class="install-badge"><i data-lucide="terminal" class="ic xs"></i> <span data-i18n="install.badge">One-line install · v0.1.2</span></span>
-            <div class="seg-control" id="install-tabs" role="tablist" aria-label="Install method">
-              <button type="button" role="tab" aria-selected="true" class="seg active" data-install="npm" data-i18n="install.tabNpm">npm</button>
-              <button type="button" role="tab" aria-selected="false" class="seg" data-install="pnpm" data-i18n="install.tabPnpm">pnpm</button>
+            <span class="install-badge"><i data-lucide="terminal" class="ic xs"></i> <span data-i18n="install.badge">Install from GitHub</span></span>
+            <div class="seg-control" id="install-tabs" role="tablist" aria-label="Coding agent">
+              <button type="button" role="tab" aria-selected="true" class="seg active" data-install="codex">Codex CLI</button>
+              <button type="button" role="tab" aria-selected="false" class="seg" data-install="claude">Claude Code</button>
+              <button type="button" role="tab" aria-selected="false" class="seg" data-install="dsh">DSH NEXT</button>
             </div>
           </div>
           <div class="install-cmd-row">
-            <span class="install-prompt" id="install-prompt">$</span>
-            <code class="install-cmd-code" id="install-cmd">npm i -g @windki/arm-cli &amp;&amp; arm install all</code>
+            <code class="install-cmd-code" id="install-cmd">git clone https://github.com/JiaweiWang-AI/ARM-Plugin.git "$HOME/ARM-Plugin" &amp;&amp;
+npm --prefix "$HOME/ARM-Plugin" run setup &amp;&amp;
+node "$HOME/ARM-Plugin" install codex --scope workspace</code>
             <button type="button" class="install-copy-btn" id="install-copy-btn">
               <i data-lucide="copy" class="ic xs"></i> <span id="install-copy-lbl" data-i18n="install.copy">Copy</span>
             </button>
           </div>
           <div class="install-host-row">
-            <span class="install-req">Node.js ≥ 22.15</span>
-            <div class="host-pills">
-              <span class="host-pill">DSH NEXT</span>
-              <span class="host-pill">Codex CLI</span>
-              <span class="host-pill">Claude Code</span>
-              <span class="host-pill soon">OpenClaw · Soon</span>
-              <span class="host-pill soon">Hermes · Soon</span>
-            </div>
+            <span class="install-req" data-i18n="install.require">Git · Node.js 24.24.0 · npm</span>
+            <a href="https://github.com/JiaweiWang-AI/ARM-Plugin#quick-start" target="_blank" rel="noopener" class="plugin-guide" data-i18n="install.source">Plugin source &amp; setup guide ↗</a>
           </div>
+          <div class="install-req" id="install-dsh" data-i18n="install.dsh" hidden></div>
         </div>
 
         <!-- Three Iconic Pillar Cards -->
@@ -898,29 +899,29 @@
         <div class="sec-head rv">
           <span class="sec-no" data-i18n="plugin.eyebrow">05 · Plugin &amp; Local WebUI</span>
           <h2 id="plugin-title" data-i18n="plugin.title">Use ARM with your coding agent.</h2>
-          <p class="sec-sub" data-i18n="plugin.sub">Install once to give DSH NEXT, Codex CLI, or Claude Code persistent background memory — stored as readable Obsidian Markdown (.arm/memories.md) with a local WebUI (arm ui).</p>
+          <p class="sec-sub" data-i18n="plugin.sub">Configure the Memorizer in Settings. It can send conversation excerpts to the model provider. In Codex, review project hooks with /hooks. Inspect saved decisions in .arm/memories.md.</p>
         </div>
 
         <div class="plugin-flow-bar rv">
           <div class="pflow-chip">
             <span class="p-icon blue"><i data-lucide="terminal" class="ic"></i></span>
             <div>
-              <strong data-i18n="plugin.step1.title">1. Install CLI</strong>
-              <code>npm i -g @windki/arm-cli</code>
+              <strong data-i18n="plugin.step1.title">1. Connect your agent</strong>
+              <a class="plugin-guide" href="#install-dock" data-i18n="plugin.commands">Select host &amp; copy commands ↑</a>
             </div>
           </div>
           <div class="pflow-chip">
             <span class="p-icon green"><i data-lucide="plug" class="ic"></i></span>
             <div>
-              <strong data-i18n="plugin.step2.title">2. Attach host</strong>
-              <code>arm install all</code>
+              <strong data-i18n="plugin.step2.title">2. Open settings</strong>
+              <code>node "$HOME/ARM-Plugin" ui --open</code>
             </div>
           </div>
           <div class="pflow-chip">
             <span class="p-icon amber"><i data-lucide="layout-dashboard" class="ic"></i></span>
             <div>
-              <strong data-i18n="plugin.step3.title">3. Open arm ui</strong>
-              <code>arm ui --open</code>
+              <strong data-i18n="plugin.step3.title">3. Check hook activity</strong>
+              <code>node "$HOME/ARM-Plugin" status</code>
             </div>
           </div>
         </div>
@@ -928,7 +929,7 @@
         <div class="webui-showcase rv">
           <div class="webui-showcase-head">
             <div>
-              <span class="fig-badge"><i data-lucide="monitor" class="ic sm"></i> Local WebUI · arm ui</span>
+              <span class="fig-badge"><i data-lucide="monitor" class="ic sm"></i> Local WebUI</span>
               <h3 class="plate-title" id="webui-caption" data-i18n="plugin.ui.cap1">Inspect daemon status, memory version, active facts, cache hit rate, and latency — or run Verify &amp; Drain in one click.</h3>
             </div>
             <div class="seg-control" id="webui-tabs" role="tablist" aria-label="Local WebUI views">
@@ -1009,9 +1010,9 @@
   <div class="tooltip" id="chart-tooltip" role="tooltip" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="i18n.js"></script>
+  <script src="i18n.js?v=723cb9ae"></script>
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=723cb9ae"></script>
   <script src="playground.js"></script>
   <script src="charts.js"></script>
 </body>
